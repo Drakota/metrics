@@ -1,0 +1,7 @@
+- name: ✨ AI-assisted development - AI-assisted development
+  uses: Drakota/metrics@master
+  with:
+    token: MOCKED_TOKEN
+    plugin_ai: 'yes'
+    use_mocked_data: 'yes'
+    verify: 'yes'

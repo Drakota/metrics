@@ -973,6 +973,37 @@ inputs:
     default: <default-value>
 
   # ====================================================================================
+  # ✨ AI-assisted development
+
+  plugin_ai:
+    description: Enable ai plugin
+    default: <default-value>
+
+  plugin_ai_repositories:
+    description: Repositories to scan
+    default: <default-value>
+
+  plugin_ai_commits:
+    description: Commits to scan per repository
+    default: <default-value>
+
+  plugin_ai_contributed:
+    description: Include repositories contributed to
+    default: <default-value>
+
+  plugin_ai_skipped:
+    description: Skipped repositories
+    default: <default-value>
+
+  plugin_ai_sections:
+    description: Displayed sections
+    default: <default-value>
+
+  plugin_ai_limit:
+    description: Display limit (per section)
+    default: <default-value>
+
+  # ====================================================================================
   # 💭 GitHub Community Support
 
   plugin_support:

@@ -10,6 +10,7 @@ Plugins provide additional content and lets you customize rendered metrics.
 * **GitHub plugins**
   * [🏆 Achievements <sub>`achievements`</sub>](/source/plugins/achievements/README.md)
   * [📰 Recent activity <sub>`activity`</sub>](/source/plugins/activity/README.md)
+  * [✨ AI-assisted development <sub>`ai`</sub>](/source/plugins/ai/README.md)
   * [📆 Commit calendar <sub>`calendar`</sub>](/source/plugins/calendar/README.md)
   * [♐ Random code snippet <sub>`code`</sub>](/source/plugins/code/README.md)
   * [🏅 Repository contributors <sub>`contributors`</sub>](/source/plugins/contributors/README.md)

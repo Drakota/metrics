@@ -1,0 +1,7 @@
+- name: AI-assisted development
+  uses: Drakota/metrics@master
+  with:
+    filename: metrics.plugin.ai.svg
+    token: ${{ secrets.METRICS_TOKEN }}
+    base: ""
+    plugin_ai: yes
