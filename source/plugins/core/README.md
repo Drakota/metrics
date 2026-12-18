@@ -228,8 +228,11 @@ Each value need to respect the following format:
 
 When two images are shown next to each other (e.g. two columns on a profile), use `config_align` on the step that renders the second one, with the path of the first one.
 
-Both images get extra space between their sections so that sections headers line up (first with first, second with second, and so on) and so that both end at the same height.
-They do not need to have the same number of sections: when one has more, its extra sections are evenly spaced to fill the remaining height.
+Both images get extra space between their sections so that they end at the same height:
+- when both have the same number of sections, sections headers line up (first with first, second with second, and so on)
+- otherwise, sections of the shortest image are evenly spaced to fill the height (e.g. 3 sections next to 2)
+
+Spacing is computed again on every run, so it follows content changes.
 
 Both images are updated, and the first one is committed again when it changes.
 
@@ -909,9 +912,10 @@ It can result in cropped or oversized outputs.</p>
     <td nowrap="nowrap"><h4><code>config_align</code></h4></td>
     <td rowspan="2"><p>Align with another render</p>
 <p>Path of another render made by a previous step (e.g. a second image shown next to this one).
-Space is added between modules of both renders so that their sections headers line up, in order,
-and so that both end at the same height. The other render is updated (and committed) too.</p>
-<p>Renders do not need to have the same number of sections: extra sections of the shortest render are evenly spaced.</p>
+Space is added between sections of both renders so that both end at the same height.
+When both have the same number of sections, their headers line up in order (1st with 1st, 2nd with 2nd...).
+Otherwise, sections of the shortest render are evenly spaced to fill the height.
+The other render is updated (and committed) too.</p>
 <blockquote>
 <p>ℹ️ Only supported with <code>svg</code> output and classic-like templates. Put it on the last step that renders one of the images.</p>
 </blockquote>

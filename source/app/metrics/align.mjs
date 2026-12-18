@@ -1,16 +1,18 @@
 /**
  * Plan the space to add so that two renders line up
  * Each render is described by the vertical position of its modules headers ("anchors") and of its content end
- * Headers are paired in order (1st with 1st, 2nd with 2nd...) and the lowest of each pair sets the position of both
- * Once paired headers are aligned, the shortest render is stretched so both contents end at the same height:
- * - when it has modules left that are not paired with the other render, the space is shared evenly between them
- * - otherwise it is added after its last module
+ * When both renders have the same number of modules, headers are paired in order (1st with 1st, 2nd with 2nd...)
+ * and the lowest of each pair sets the position of both
+ * Otherwise only the first headers are lined up, so that modules of each render stay evenly spaced
+ * Then the shortest render is stretched so both contents end at the same height:
+ * - the space is shared evenly between its modules that are not paired with the other render
+ * - when there are none, it is added after its last module
  * Returns the space to add before each module and after the last one, for both renders
  */
 export function plan(a, b) {
   const pads = [a, b].map(({anchors}) => ({before: anchors.map(() => 0), after: 0}))
   const shift = [0, 0]
-  const paired = Math.min(a.anchors.length, b.anchors.length)
+  const paired = a.anchors.length === b.anchors.length ? a.anchors.length : Math.min(1, a.anchors.length, b.anchors.length)
   for (let i = 0; i < paired; i++) {
     const y = [a.anchors[i] + shift[0], b.anchors[i] + shift[1]]
     const delta = Math.abs(y[0] - y[1])
