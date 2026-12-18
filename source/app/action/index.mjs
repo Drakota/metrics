@@ -434,6 +434,75 @@ function quit(reason) {
       console.log(rendered)
     }
 
+    //Align with another render
+    const _align = config["config.align"]
+    if (_align) {
+      info.break()
+      info.section("Alignment")
+      info("Align with", _align)
+      if (_output !== "svg")
+        info("Alignment", `(skipped, not supported with "config_output: ${_output}")`)
+      else if (_align === filename)
+        info("Alignment", "(skipped, cannot align a render with itself)")
+      else {
+        try {
+          const {align} = await import("../metrics/align.mjs")
+          //Load other render, preferably from current job renders and else from repository
+          const other = {content: null, sha: null, local: paths.join("/renders", _align)}
+          other.content = await fs.readFile(other.local, "utf8").catch(() => null)
+          info("Other render (from job renders)", other.content ? "found" : "(not found)")
+          if (committer.rest) {
+            await retry(async () => {
+              try {
+                const {data} = await committer.rest.repos.getContent({...github.context.repo, ref: `heads/${committer.head}`, path: _align})
+                other.sha = data.sha
+                other.content ??= `${Buffer.from(data.content, "base64")}`
+              }
+              catch (error) {
+                if (error.response?.status !== 404)
+                  throw error
+              }
+            }, {retries: retries_output_action, delay: retries_delay_output_action})
+            info("Other render (from repository)", other.sha ? "found" : "(not found)")
+          }
+          if (!other.content)
+            throw new Error(`could not find "${_align}", render it in a previous step`)
+          //Align both renders
+          const {aligned: [own, aligned], height} = await align([rendered, other.content], {paddings: config["config.padding"] || conf.settings.padding})
+          rendered = own
+          buffer.content = rendered
+          info("Aligned height", height)
+          //Save other render
+          if (aligned !== other.content) {
+            if (!dryrun) {
+              await fs.mkdir(paths.dirname(other.local), {recursive: true})
+              await fs.writeFile(other.local, aligned)
+              info(`Update /metrics_renders/${_align}`, "ok")
+            }
+            if (((committer.commit) || (committer.pr)) && (!committer.gist)) {
+              await retry(async () => {
+                await committer.rest.repos.createOrUpdateFileContents({
+                  ...github.context.repo,
+                  path: _align,
+                  message: `${committer.message} (align ${_align})`,
+                  content: Buffer.from(aligned).toString("base64"),
+                  branch: committer.pr ? committer.head : committer.branch,
+                  ...(other.sha ? {sha: other.sha} : {}),
+                })
+              }, {retries: retries_output_action, delay: retries_delay_output_action})
+              info(`Commit ${_align} to branch ${committer.branch}`, "ok")
+            }
+          }
+          else
+            info(`Update ${_align}`, "(no changes)")
+        }
+        catch (error) {
+          console.warn(`::warning::Could not align with ${_align}: ${error.message}`)
+          info("Alignment", "(failed)")
+        }
+      }
+    }
+
     //Output condition
     info.break()
     info.section("Saving")
