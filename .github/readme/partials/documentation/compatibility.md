@@ -31,6 +31,7 @@
     <th nowrap="nowrap" align="center" title="🗂️ GitHub projects">🗂️</th>
     <th nowrap="nowrap" align="center" title="🙋 Introduction">🙋</th>
     <th nowrap="nowrap" align="center" title="🌇 GitHub Skyline">🌇</th>
+    <th nowrap="nowrap" align="center" title="✨ AI-assisted development">✨</th>
     <th nowrap="nowrap" align="center" title="💭 GitHub Community Support">💭</th>
     <th nowrap="nowrap" align="center" title="⏱️ Google PageSpeed">⏱️</th>
     <th nowrap="nowrap" align="center" title="🐤 Latest tweets">🐤</th>
@@ -73,6 +74,7 @@
     <td nowrap="nowrap" align="center" data-plugin="projects">✔️</td>
     <td nowrap="nowrap" align="center" data-plugin="introduction">✔️</td>
     <td nowrap="nowrap" align="center" data-plugin="skyline">✔️</td>
+    <td nowrap="nowrap" align="center" data-plugin="ai">✔️</td>
     <td nowrap="nowrap" align="center" data-plugin="support">✔️</td>
     <td nowrap="nowrap" align="center" data-plugin="pagespeed">✔️</td>
     <td nowrap="nowrap" align="center" data-plugin="tweets">✔️</td>
@@ -115,6 +117,7 @@
     <td nowrap="nowrap" align="center" data-plugin="projects">✔️</td>
     <td nowrap="nowrap" align="center" data-plugin="introduction">✔️</td>
     <td nowrap="nowrap" align="center" data-plugin="skyline">❌</td>
+    <td nowrap="nowrap" align="center" data-plugin="ai">❌</td>
     <td nowrap="nowrap" align="center" data-plugin="support">❌</td>
     <td nowrap="nowrap" align="center" data-plugin="pagespeed">✔️</td>
     <td nowrap="nowrap" align="center" data-plugin="tweets">❌</td>
@@ -157,6 +160,7 @@
     <td nowrap="nowrap" align="center" data-plugin="projects">❌</td>
     <td nowrap="nowrap" align="center" data-plugin="introduction">❌</td>
     <td nowrap="nowrap" align="center" data-plugin="skyline">❌</td>
+    <td nowrap="nowrap" align="center" data-plugin="ai">❌</td>
     <td nowrap="nowrap" align="center" data-plugin="support">❌</td>
     <td nowrap="nowrap" align="center" data-plugin="pagespeed">✔️</td>
     <td nowrap="nowrap" align="center" data-plugin="tweets">❌</td>
@@ -199,6 +203,7 @@
     <td nowrap="nowrap" align="center" data-plugin="projects">✓</td>
     <td nowrap="nowrap" align="center" data-plugin="introduction">✓</td>
     <td nowrap="nowrap" align="center" data-plugin="skyline">✓</td>
+    <td nowrap="nowrap" align="center" data-plugin="ai">✓</td>
     <td nowrap="nowrap" align="center" data-plugin="support">✓</td>
     <td nowrap="nowrap" align="center" data-plugin="pagespeed">✓</td>
     <td nowrap="nowrap" align="center" data-plugin="tweets">✔️</td>
@@ -212,7 +217,7 @@
     <td nowrap="nowrap" align="center" data-plugin="steam">✓</td>
   </tr>
   <tr>
-    <td colspan="39"></td>
+    <td colspan="40"></td>
   </tr>
   <tr>
     <th nowrap="nowrap">Mode/Plugin</th>    
@@ -244,6 +249,7 @@
     <th nowrap="nowrap" align="center" title="🗂️ GitHub projects">🗂️</th>
     <th nowrap="nowrap" align="center" title="🙋 Introduction">🙋</th>
     <th nowrap="nowrap" align="center" title="🌇 GitHub Skyline">🌇</th>
+    <th nowrap="nowrap" align="center" title="✨ AI-assisted development">✨</th>
     <th nowrap="nowrap" align="center" title="💭 GitHub Community Support">💭</th>
     <th nowrap="nowrap" align="center" title="⏱️ Google PageSpeed">⏱️</th>
     <th nowrap="nowrap" align="center" title="🐤 Latest tweets">🐤</th>
@@ -286,6 +292,7 @@
     <td nowrap="nowrap" align="center" data-plugin="projects">✔️</td>
     <td nowrap="nowrap" align="center" data-plugin="introduction">✔️</td>
     <td nowrap="nowrap" align="center" data-plugin="skyline">✔️</td>
+    <td nowrap="nowrap" align="center" data-plugin="ai">✔️</td>
     <td nowrap="nowrap" align="center" data-plugin="support">✔️</td>
     <td nowrap="nowrap" align="center" data-plugin="pagespeed">✔️</td>
     <td nowrap="nowrap" align="center" data-plugin="tweets">✔️</td>
@@ -328,6 +335,7 @@
     <td nowrap="nowrap" align="center" data-plugin="projects">✔️</td>
     <td nowrap="nowrap" align="center" data-plugin="introduction">✔️</td>
     <td nowrap="nowrap" align="center" data-plugin="skyline">❌</td>
+    <td nowrap="nowrap" align="center" data-plugin="ai">❌</td>
     <td nowrap="nowrap" align="center" data-plugin="support">❌</td>
     <td nowrap="nowrap" align="center" data-plugin="pagespeed">✔️</td>
     <td nowrap="nowrap" align="center" data-plugin="tweets">✔️</td>
@@ -370,6 +378,7 @@
     <td nowrap="nowrap" align="center" data-plugin="projects">✔️</td>
     <td nowrap="nowrap" align="center" data-plugin="introduction">✔️</td>
     <td nowrap="nowrap" align="center" data-plugin="skyline">❌</td>
+    <td nowrap="nowrap" align="center" data-plugin="ai">❌</td>
     <td nowrap="nowrap" align="center" data-plugin="support">❌</td>
     <td nowrap="nowrap" align="center" data-plugin="pagespeed">✔️</td>
     <td nowrap="nowrap" align="center" data-plugin="tweets">❌</td>

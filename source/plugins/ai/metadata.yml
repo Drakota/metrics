@@ -1,0 +1,97 @@
+name: ✨ AI-assisted development
+category: github
+description: |
+  This plugin displays how AI coding agents take part in your work, with no setup needed.
+
+  Everything is inferred from what is already on GitHub:
+  - commit trailers and markers (e.g. `Co-authored-by: Claude <noreply@anthropic.com>`, `Generated with Claude Code`, commits authored by coding agents accounts)
+  - models named in those trailers (e.g. `Co-authored-by: Claude Opus 4.5 <noreply@anthropic.com>`)
+  - agents configuration files in your repositories (e.g. `CLAUDE.md`, `AGENTS.md`, `.github/copilot-instructions.md`, `.cursor/rules`)
+  - AI SDKs in dependencies manifests (e.g. `package.json`, `requirements.txt`, `go.mod`, `pom.xml`)
+  - AI agents in workflows (e.g. `anthropics/claude-code-action`)
+
+  Only aggregated counts are displayed, so names of private repositories are never shown.
+examples:
+  default: https://github.com/Drakota/metrics/blob/examples/metrics.plugin.ai.svg
+index: 28
+supports:
+  - user
+scopes:
+  - public_access
+inputs:
+
+  plugin_ai:
+    description: |
+      Enable ai plugin
+    type: boolean
+    default: no
+
+  plugin_ai_repositories:
+    description: |
+      Repositories to scan
+
+      The most recently updated repositories are scanned first (repositories contributed to are included when `plugin_ai_contributed` is enabled).
+      Each repository uses a few API requests.
+    type: number
+    default: 30
+    min: 1
+    max: 100
+
+  plugin_ai_commits:
+    description: |
+      Commits to scan per repository
+
+      In repositories owned by someone else, only commits authored by you are loaded.
+    type: number
+    default: 100
+    min: 1
+    max: 500
+
+  plugin_ai_contributed:
+    description: |
+      Include repositories contributed to
+
+      Only your own commits are counted in these, and their files are not scanned.
+    type: boolean
+    default: yes
+
+  plugin_ai_skipped:
+    description: |
+      Skipped repositories
+    type: array
+    format:
+      - newline-separated
+      - comma-separated
+    default: ""
+    example: my-repo-1, my-repo-2, owner/repo-3, ...
+    inherits: repositories_skipped
+
+  plugin_ai_sections:
+    description: |
+      Displayed sections
+
+      - `agents`: share of commits co-authored by each AI agent
+      - `models`: models named in commit trailers
+      - `setup`: agents configuration files found in your repositories
+      - `sdks`: AI SDKs found in your dependencies manifests
+      - `ci`: AI agents found in your workflows
+
+      Empty sections are hidden.
+    type: array
+    format: comma-separated
+    default: agents, models, setup, sdks, ci
+    example: agents, models
+    values:
+      - agents
+      - models
+      - setup
+      - sdks
+      - ci
+
+  plugin_ai_limit:
+    description: |
+      Display limit (per section)
+    type: number
+    default: 6
+    min: 1
+    max: 12

@@ -16,7 +16,7 @@ export default async function({faker}, target, that, [{page, per_page, owner, re
           return this.commit.author
         },
         commit: {
-          message: faker.lorem.sentence(),
+          message: `${faker.lorem.sentence()}${faker.helpers.arrayElement(["", "", "\n\nCo-authored-by: Claude Sonnet 4.5 <noreply@anthropic.com>", "\n\nCo-authored-by: Copilot <198982749+Copilot@users.noreply.github.com>"])}`,
           author: {
             name: owner,
             login: faker.internet.userName(),
