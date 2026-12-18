@@ -42,14 +42,32 @@ export default async function({login, data, rest, imports, q, account}, {enabled
     console.debug(`metrics/compute/${login}/plugins > habits > filtered out ${commits.length} push events over last ${days} days`)
     habits.commits.fetched = commits.length
 
+    //Load the commits of each push
+    //GitHub stopped listing commits in PushEvent payloads (Events API change of 2025), so they're fetched from the compare API instead
+    console.debug(`metrics/compute/${login}/plugins > habits > loading pushed commits`)
+    const pushed = (await Promise.all(commits.map(async ({repo: {name: repo}, payload}) => {
+      if (Array.isArray(payload?.commits))
+        return payload.commits
+      if ((!payload?.before) || (!payload?.head) || (/^0+$/.test(payload.before)))
+        return []
+      try {
+        const [owner, name] = repo.split("/")
+        const {data: {commits: list = []}} = await rest.request("GET /repos/{owner}/{repo}/compare/{basehead}", {owner, repo: name, basehead: `${payload.before}...${payload.head}`, per_page: 100})
+        return list.map(({url, author, commit}) => ({url, author: {login: author?.login, email: commit?.author?.email, name: commit?.author?.name}}))
+      }
+      catch (error) {
+        console.debug(`metrics/compute/${login}/plugins > habits > could not load commits of ${repo} push (${error.message})`)
+        return []
+      }
+    }))).flat().filter(commit => commit?.url)
+
     //Retrieve edited files and filter edited lines (those starting with +/-) from patches
     console.debug(`metrics/compute/${login}/plugins > habits > loading patches`)
     const patches = [
       ...await Promise.allSettled(
-        commits
-          .flatMap(({payload}) => payload.commits)
+        pushed
           .filter(({author}) => data.shared["commits.authoring"].filter(authoring => author?.login?.toLocaleLowerCase().includes(authoring) || author?.email?.toLocaleLowerCase().includes(authoring) || author?.name?.toLocaleLowerCase().includes(authoring)).length)
-          .map(async commit => (await rest.request(commit)).data.files),
+          .map(async ({url}) => (await rest.request(url)).data.files ?? []),
       ),
     ]
       .filter(({status}) => status === "fulfilled")
