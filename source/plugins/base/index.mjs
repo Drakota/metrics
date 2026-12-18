@@ -149,19 +149,24 @@ export default async function({login, graphql, rest, data, q, queries, imports, 
         const options = {repositories: {forks, affiliations, constraints: ""}, repositoriesContributedTo: {forks: "", affiliations: "", constraints: ", includeUserRepositories: false, contributionTypes: COMMIT"}}[type] ?? null
         data.user[type] = data.user[type] ?? {}
         data.user[type].nodes = data.user[type].nodes ?? []
+        let retry = false
         do {
+          retry = false
           console.debug(`metrics/compute/${login}/base > retrieving ${type} after ${cursor}`)
           const request = {}
+          const batch = Math.min(repositories, {user: _batch, organization: Math.min(25, _batch)}[account])
           try {
-            Object.assign(request, await graphql(queries.base.repositories({login, account, type, after: cursor ? `after: "${cursor}"` : "", repositories: Math.min(repositories, {user: _batch, organization: Math.min(25, _batch)}[account]), ...options})))
+            Object.assign(request, await graphql(queries.base.repositories({login, account, type, after: cursor ? `after: "${cursor}"` : "", repositories: batch, ...options})))
           }
           catch (error) {
-            console.debug(`metrics/compute/${login}/base > failed to retrieve ${_batch} repositories after ${cursor}, this is probably due to an API timeout, halving batch`)
+            console.debug(`metrics/compute/${login}/base > failed to retrieve ${batch} repositories after ${cursor} (${error.message}), this is probably due to an API timeout, halving batch`)
             _batch = Math.floor(_batch / 2)
             if (_batch < 1) {
               console.debug(`metrics/compute/${login}/base > failed to retrieve repositories, cannot halve batch anymore`)
               throw error
             }
+            //Retry the same page with a smaller batch (a plain continue would exit the loop and silently load no repositories)
+            retry = true
             continue
           }
           const {[account]: {[type]: {edges = [], nodes = []} = {}}} = request
@@ -169,12 +174,12 @@ export default async function({login, graphql, rest, data, q, queries, imports, 
           data.user[type].nodes.push(...nodes)
           pushed = nodes.length
           console.debug(`metrics/compute/${login}/base > retrieved ${pushed} ${type} after ${cursor}`)
-          if (pushed < repositories) {
+          if (pushed < batch) {
             console.debug(`metrics/compute/${login}/base > retrieved less repositories than expected, probably no more to fetch`)
             break
           }
         }
-        while ((pushed) && (cursor) && ((data.user.repositories?.nodes?.length ?? 0) + (data.user.repositoriesContributedTo?.nodes?.length ?? 0) < repositories))
+        while ((retry) || ((pushed) && (cursor) && ((data.user.repositories?.nodes?.length ?? 0) + (data.user.repositoriesContributedTo?.nodes?.length ?? 0) < repositories)))
         //Limit repositories
         console.debug(`metrics/compute/${login}/base > keeping only ${repositories} ${type}`)
         data.user[type].nodes.splice(repositories)
