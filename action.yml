@@ -169,6 +169,10 @@ inputs:
     description: Output padding
     default: <default-value>
 
+  config_align:
+    description: Align with another render
+    default: <default-value>
+
   config_output:
     description: Output format
     default: <default-value>

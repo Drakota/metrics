@@ -224,6 +224,36 @@ Each value need to respect the following format:
     config_padding: 0, -10%
 ```
 
+## 📏 Aligning two images side by side
+
+When two images are shown next to each other (e.g. two columns on a profile), use `config_align` on the step that renders the second one, with the path of the first one.
+
+Both images get extra space between their sections so that they end at the same height:
+- when both have the same number of sections, sections headers line up (first with first, second with second, and so on)
+- otherwise, sections of the shortest image are evenly spaced to fill the height (e.g. 3 sections next to 2)
+
+Spacing is computed again on every run, so it follows content changes.
+
+Both images are updated, and the first one is committed again when it changes.
+
+> ⚠️ Only supported with `svg` output and the `classic` template (or templates that share its layout)
+
+*Example: align `side.svg` with `base.svg`*
+```yaml
+- uses: lowlighter/metrics@latest
+  with:
+    filename: base.svg
+    base: repositories
+    plugin_languages: yes
+
+- uses: lowlighter/metrics@latest
+  with:
+    filename: side.svg
+    base: ""
+    plugin_habits: yes
+    config_align: base.svg
+```
+
 ## ↔️ Controlling display size
 
 Some templates may support different output display size.
@@ -877,6 +907,24 @@ It can result in cropped or oversized outputs.</p>
     <td nowrap="nowrap"><b>type:</b> <code>string</code>
 <br>
 <b>default:</b> 0, 8 + 11%<br></td>
+  </tr>
+  <tr>
+    <td nowrap="nowrap"><h4><code>config_align</code></h4></td>
+    <td rowspan="2"><p>Align with another render</p>
+<p>Path of another render made by a previous step (e.g. a second image shown next to this one).
+Space is added between sections of both renders so that both end at the same height.
+When both have the same number of sections, their headers line up in order (1st with 1st, 2nd with 2nd...).
+Otherwise, sections of the shortest render are evenly spaced to fill the height.
+The other render is updated (and committed) too.</p>
+<blockquote>
+<p>ℹ️ Only supported with <code>svg</code> output and classic-like templates. Put it on the last step that renders one of the images.</p>
+</blockquote>
+<img width="900" height="1" alt=""></td>
+  </tr>
+  <tr>
+    <td nowrap="nowrap">✨ On <code>master</code>/<code>main</code><br>
+<b>type:</b> <code>string</code>
+<br></td>
   </tr>
   <tr>
     <td nowrap="nowrap"><h4><code>config_output</code></h4></td>

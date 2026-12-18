@@ -346,6 +346,21 @@ inputs:
     type: string
     default: 0, 8 + 11%
 
+  config_align:
+    description: |
+      Align with another render
+
+      Path of another render made by a previous step (e.g. a second image shown next to this one).
+      Space is added between sections of both renders so that both end at the same height.
+      When both have the same number of sections, their headers line up in order (1st with 1st, 2nd with 2nd...).
+      Otherwise, sections of the shortest render are evenly spaced to fill the height.
+      The other render is updated (and committed) too.
+
+      > ℹ️ Only supported with `svg` output and classic-like templates. Put it on the last step that renders one of the images.
+    type: string
+    default: ""
+    example: side.svg
+
   config_output:
     description: |
       Output format
